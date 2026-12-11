@@ -1,7 +1,7 @@
 \section{Samples}
 \label{app:samples}
 
-The paper reports several sample sizes; each has one cause.
+The paper reports several sample sizes for assembly constituencies, and the reason for the same is below.
 \begin{itemize}
 \item \textbf{243} assembly constituencies in Bihar.
 \item \textbf{235} in the main sample: nine lack SHRUG covariates, and one of them (Sheohar, AC 22, the only constituency in its district) is rebuilt from district totals.
@@ -23,13 +23,13 @@ To test whether the revision's records singled out migrants (H4), I move below t
 \begin{equation}
 \text{del}_v = b \, G_v + \alpha_{a(v)} + e_v,
 \end{equation}
-where $\text{del}_v$ is the share of village $v$'s pre-revision electors left off for a given reason, $G_v$ is the village gap in SD units, and $\alpha_{a(v)}$ is a constituency fixed effect. Observations are weighted by pre-revision electors, and standard errors are clustered by constituency. Two checks discipline the design. A positive control asks whether villages with more elderly residents (from the SECC) lose more older men, as they should if the link carries real village information. A split-sample instrument uses the gap among Scheduled Caste households to instrument the gap among other households, correcting attenuation from village-level noise in the gap.
+where $\text{del}_v$ is the share of village $v$'s pre-revision electors left off for a given reason, $G_v$ is the village gap in SD units, and $\alpha_{a(v)}$ is a constituency fixed effect. Observations are weighted by pre-revision electors, and standard errors are clustered by constituency. I use two checks on the design. A positive control asks whether villages with more elderly residents (from the SECC) lose more older men, as they should if the link carries real village information. A split-sample instrument uses the gap among Scheduled Caste households to instrument the gap among other households, correcting attenuation from village-level noise in the gap.
 
 Village names are matched to Census names within tehsils. The link covers 58.5 percent of rural booths. The sample keeps villages with at least 100 men and 100 women aged seven and above and at least 100 pre-revision electors on linked booths. Exposures are winsorised at the 1st and 99th percentiles.
 
-If officers had flagged migrants, villages with more men away should have lost more working-age men to the ``absent'' and ``shifted'' categories than neighbouring villages in the same constituency. There is little to suggest they did. Across 15,871 linked villages, one standard deviation more short-term absence predicts a change of $-0.002$ points (SE $0.020$) in the share of men aged 18--45 left off as absent or shifted, against a mean of 2.13 (Table~\ref{tab:village}). The confidence interval rules out effects larger than about 0.04 points, or two percent of the mean. The instrumented estimate is similar ($-0.036$, SE $0.062$).
+If officers had flagged migrants, villages with more men away should have lost more working-age men to the ``absent'' and ``shifted'' categories than neighbouring villages in the same constituency. The results do not show this. Across 15,871 linked villages, one standard deviation more short-term absence predicts a change of $-0.002$ points (SE $0.020$) in the share of men aged 18--45 left off as absent or shifted, against a mean of 2.13 (Table~\ref{tab:village}). The confidence interval rules out effects larger than about 0.04 points, or two percent of the mean. The instrumented estimate is similar ($-0.036$, SE $0.062$).
 
-The null is informative rather than an artefact of a noisy link. The positive control behaves as expected: villages with more elderly residents lost more men aged 46 and over ($0.098$ points per SD, $p < .001$). Within constituencies, the lists did not single out the villages migrants come from. The constituency-level loss is therefore not explained by the lists removing men from migrant villages; how it arose below the constituency is a question these data cannot settle.
+The null result is unlikely to be explained by a noisy link alone, because the positive control behaves as expected: villages with more elderly residents lost more men aged 46 and over ($0.098$ points per SD, $p < .001$). Within constituencies, the lists did not single out the villages migrants come from. The constituency-level loss is therefore not explained by the lists removing men from migrant villages. These data cannot show how the loss arose below the constituency level.
 
 \begin{table}[!htbp]
 \centering\small
@@ -42,7 +42,7 @@ The null is informative rather than an artefact of a noisy link. The positive co
 \section{Decomposition by deletion rate}
 \label{app:decomp}
 
-Adding each constituency's revision deletion rate to the cross-sectional regression reduces the CMM coefficient on electors from $-1.05$ to $-0.55$ and on votes from $-1.46$ to $-1.38$ (Table~\ref{tab:decomp}). By the omitted-variable formula, the change in the exposure coefficient equals the slope of the outcome on the deletion rate times the slope of the deletion rate on the exposure. Because the deletion rate is itself an outcome of the revision, these shares describe co-movement, not mediation. The slope of the deletion rate on the CMM is positive but imprecise ($0.62$ per SD, $p = .47$).
+Adding each constituency's revision deletion rate to the cross-sectional regression reduces the CMM coefficient on electors from $-1.05$ to $-0.55$ and on votes from $-1.46$ to $-1.38$ (Table~\ref{tab:decomp}). By the omitted-variable formula, the change in the exposure coefficient equals the slope of the outcome on the deletion rate times the slope of the deletion rate on the exposure. Because the deletion rate is itself an outcome of the revision, these changes describe how the two move together and should not be read as mediation. The slope of the deletion rate on the CMM is positive but imprecise ($0.62$ per SD, $p = .47$).
 
 \begin{table}[!htbp]
 \centering\small
