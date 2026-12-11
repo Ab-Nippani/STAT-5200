@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage[authoryear,round]{natbib}
+\usepackage{flafter}
+\usepackage[hidelinks]{hyperref}
+\onehalfspacing
+
+% Markers for the drafting stage; remove before submission.
+\newcommand{\verify}{\textsuperscript{\textcolor{red}{[verify]}}}
+\newcommand{\todo}[1]{\textcolor{blue}{[TO DO: #1]}}
+
+\title{Provisional Citizenship: Migrants and Voter-Roll Revision}
+\author{Abishek Nippani\thanks{University of Pennsylvania. STAT 5200 final paper.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Internal migrants in federal polities often work in cities but retain their voting rights in regions where they come from. In non-programmatic countries, this ability to vote can directly determine access to welfare and other government provisions. What happens to that vote when the state cleans its rolls? I study Bihar's 2025 Special Intensive Revision, which required all 79 million electors to return a form within a month, using a new census of the revision's deletion lists for all 90,712 polling booths and two census-based measures of out-migration. In a continuous-exposure event study across 235 constituencies, votes grew 1.5 percent less and the roll 1.0 percent less per standard deviation of male out-migration, with losses borne at least as much by women as by men. Within districts, male electors fell where more men were away on short-term work. The findings suggest that governments should specifically consider their multilocational populace when implementing policies that have sedentary requirements.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_theory}
+\input{sections/03_context_data}
+\input{sections/04_design}
+\input{sections/05_results}
+\input{sections/06_conclusion}
+
+\bibliographystyle{apalike}
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

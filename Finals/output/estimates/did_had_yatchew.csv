@@ -1,0 +1,5 @@
+outcome,period,statistic,p,stute_stat,stute_p,n_districts,did_had_estimator
+lel_tot,2020-25,0.0801181188562918,0.468071656153493,0.314731716418257,0.476,37,failed: the leading minor of order 5 is not positive
+lel_tot,2015-20 (placebo),-0.652919320642653,0.743095853733097,0.339760225550923,0.344,37,failed: the leading minor of order 5 is not positive
+lvo_tot,2020-25,1.10662821554863,0.13422735152825,1.06711649048975,0.268,37,failed: the leading minor of order 5 is not positive
+lvo_tot,2015-20 (placebo),-1.3025073922787,0.903628503701943,1.3559187937806,0.208,37,failed: the leading minor of order 5 is not positive

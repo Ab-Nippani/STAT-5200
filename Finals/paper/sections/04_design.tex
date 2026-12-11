@@ -1,0 +1,52 @@
+\section{Research Design}
+\label{sec:design}
+
+\subsection{Continuous-exposure event study}
+
+The main specification compares how electors and votes changed across constituencies with different levels of out-migration, before and after the revision:
+\begin{equation}
+y_{at} = \alpha_a + \gamma_t + \sum_{k \in \{2015,\,2025\}} \beta_k \, M_{d(a)} \, \mathbf{1}[t = k] + \sum_{k \in \{2015,\,2025\}} X_a'\delta_k \, \mathbf{1}[t = k] + \varepsilon_{at},
+\label{eq:es}
+\end{equation}
+where $y_{at}$ is $100 \times \log$ electors or votes (all, men, or women) in constituency $a$ at election $t \in \{2015, 2020, 2025\}$. $\alpha_a$ and $\gamma_t$ are constituency and election fixed effects, and $X_a$ holds the four 2011 covariates, each allowed its own effect in each election. $M_{d(a)}$ is the CMM of the constituency's district, divided by its standard deviation across constituencies. The 2020 election is the reference period. Because the number of votes cast is a product of turnout rate and number of electors, $\log(\text{votes}) = \log(\text{electors}) + \log(\text{turnout})$.
+
+\textbf{Estimand.} $\beta_{2025}$ is the difference in 2020--25 growth between constituencies one standard deviation apart in out-migration. $\beta_{2015}$ is the same contrast for 2015--20 and serves as the pre-period check. Two features of the setting define what we can infer from $\beta_{2025}$.
+\begin{itemize}
+\item \textbf{The assumption.} Every constituency was treated at once, and only the dose varies. Reading $\beta_{2025}$ as an average causal response to dose requires \emph{strong} parallel trends \citep{callaway2024}: in the absence of the revision, constituencies at every level of out-migration would have followed the same path as those at other levels. Ordinary parallel trends is not enough when doses differ as comparisons across doses then mix the effect of a higher dose with differences in how places that received different doses would have responded to the same dose \citep{callaway2024}.
+\item \textbf{The comparison.} No constituency has zero out-migration as the minimum CMM is 13.1 percent. $\beta_{2025}$ therefore compares more exposed with less exposed places. It does not identify the effect of the revision against no revision, and a negative $\beta_{2025}$ thus implies a slower \textit{relative} growth, not an absolute decline.
+\end{itemize}
+
+\textbf{Estimator choice.} While there have been significant advances in  the literature on difference-in-differences estimators, they largely address problems this setting does not have, or need units it lacks.
+\begin{itemize}
+\item \citet{callaway2021}, \citet{sun2021}, and \citet{borusyak2024} correct two-way fixed effects for staggered adoption. Here adoption is simultaneous.
+\item \citet{dechaisemartin2020} require units whose treatment does not change, while in the present setting every constituency's treatment status changes.
+\item The heterogeneous adoption design of \citet{dechaisemartin2025had} is built for settings like this one, where every unit is treated at once with a different dose and none is left untreated. Its preferred estimator learns what would have happened without treatment from ``quasi-stayers'', i.e., units whose dose is close to zero. Here, no such units exist: the lowest out-migration rate is 13.1 percent, so the estimator cannot be computed. Without units near zero, the data cannot show what would have happened without the SIR, so the two-way fixed effects slope identifies the effect of each additional unit of dose only if two conditions hold: places at every dose would have followed parallel paths without the revision, and the effect of each additional unit of dose is the same everywhere. These conditions cannot be tested directly, but together they imply that the average change in the outcome rises in a straight line with the dose. I test this implication with the \citet{stute1997} test that the authors recommend, and with the \citet{yatchew1997} test. Because the dose takes only one value per district, I run both on the 37 district averages. Neither rejects linearity, for the 2020--25 change or for the 2015--20 placebo change. With only 37 districts, however, the tests have limited power, so this is support for the assumptions, not proof of them.
+\item Synthetic control methods \citep{abadie2010,arkhangelsky2021} answer a different question, the effect of the revision in Bihar against other states.
+\item Lastly, instrumenting deletions with migration would fail the exclusion restriction since migration affects voting directly through absence on polling day.
+\end{itemize}
+
+\subsection{Within-district design}
+
+The CMM varies only between districts, so equation~\eqref{eq:es} cannot separate migration from anything else that differs by district, such as, for example, how a district's officials ran the revision or the role of local social networks. The SECC--Census gap varies within districts. I replace $M_{d(a)}$ with the standardised gap $G_a$ and replace the election fixed effects with district-by-election fixed effects $\lambda_{d(a)t}$:
+\begin{equation}
+y_{at} = \alpha_a + \lambda_{d(a)t} + \sum_{k} \theta_k \, G_a \, \mathbf{1}[t = k] + \sum_k X_a'\delta_k \, \mathbf{1}[t = k] + \varepsilon_{at}.
+\label{eq:within}
+\end{equation}
+The district-by-election effects absorb everything common to a district in a given year: district administration, district-wide trends, and the CMM itself. Identification comes from constituencies in the same district that differ in how many of their men were away. The Muslim share is absorbed by the fixed effects and drops out.
+
+\subsection{Stage split}
+
+To locate when the relative loss of electors opened (H3), I split each constituency's 2020--25 change in log electors into three parts, which add up exactly:
+\begin{equation}
+\underbrace{\Delta \log E_a^{2020 \to 2025}}_{\text{total}} =
+\underbrace{\Delta \log E_a^{2020 \to \text{pre}}}_{\text{1: routine revision}} +
+\underbrace{\Delta \log E_a^{\text{pre} \to \text{draft}}}_{\text{2: SIR deletions}} +
+\underbrace{\Delta \log E_a^{\text{draft} \to 2025}}_{\text{3: claims and additions}}.
+\end{equation}
+Stage 1 covers five years of routine roll maintenance, from the 2020 election roll to the roll of 24 June 2025. Stage 2 is the revision's omissions. Stage 3 covers claims, objections, and new enrolments up to the election. I regress each part on the exposure with the same controls and sample. The OLS estimator is linear, so the three coefficients sum to the coefficient on the total. 
+
+\subsection{Inference}
+
+Exposure varies by district, so standard errors are clustered at the district level throughout, which leaves 37 clusters. Conventional cluster-robust (CR1) standard errors are too small with so few clusters, particularly when a few districts carry much of the variation. I therefore report the CR3 jackknife-type variance estimator with $t(G-1)$ critical values and the wild cluster restricted bootstrap with Webb weights and 9,999 replications \citep{mackinnon2023,webb2023}. Exact $p$-values are reported, with conventional stars at the 10, 5, and 1 percent levels. Results with $p$ between .05 and .10 are described as marginal to err on the side of caution due to low number of units.
+
+Lastly, as parallel trends cannot be tested directly, I conduct sensitivity analysis to assess how much it would need to fail to overturn the results, using the relative-magnitudes bounds of \citet{rambachan2023}. The bounds allow the post-period violation of parallel trends to be as large as $\bar M$ times the pre-period violation, and they report the confidence set at each $\bar M$.

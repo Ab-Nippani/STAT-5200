@@ -1,0 +1,10 @@
+data/*.csv
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+.Rhistory
+.DS_Store

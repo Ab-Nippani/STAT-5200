@@ -1,0 +1,88 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Rolls and votes fell behind where more men were away (H1, H2)}
+
+Table~\ref{tab:es_cmm} and Figure~\ref{fig:es} report the event study with the CMM. Between 2020 and 2025, votes cast grew 1.46 percent less in constituencies one standard deviation higher in long-term male out-migration (CR3 $p = .011$; bootstrap $p = .025$). Against mean vote growth of about 18 percent, the gap is substantively meaningful, and it holds under both inference procedures. The roll grew 1.05 percent less ($p = .038$; bootstrap $p = .089$). Turnout, the ratio of the two, did not differ significantly ($-0.49$ points, $p = .35$), so most of the votes gap is accounted for by the roll rather than by the rate at which enrolled electors voted.
+
+The pattern by sex is not confined to men. The loss of electors in high-migration districts was at least as large for women ($-1.45$, $p = .070$) as for men ($-0.68$, $p = .040$), and the loss of votes was largest, and most precisely estimated, among women ($-1.76$, $p = .004$). The design cannot say why. Women in high-migration districts may have been left off through the households that men leave behind, but the women's estimates come from the comparison between districts, which is the most exposed to district-level differences, and within districts the women's coefficient is smaller and imprecise. The pre-period check is also weaker for women's votes: $\hat\beta_{2015}$ is $0.69$, with CR3 $p = .20$ but bootstrap $p = .058$.
+
+The pre-period coefficients provide no evidence that high-migration constituencies were already falling behind. For electors, $\hat\beta_{2015}$ is $0.05$ (SE $0.27$). For votes it is $0.58$ (SE $0.50$), positive and insignificant, so if anything high-migration places were gaining votes before the revision.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Event study: out-migration (CMM) and the 2020--25 change in rolls and votes}
+\label{tab:es_cmm}
+\input{tables/tab_es_cmm.tex}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize \textit{Notes:} Equation~\eqref{eq:es}; 235 constituencies, 3 elections, 37 district clusters. Coefficients per SD of the CMM (4.45 points); 2020 is the reference. CR3 standard errors and $p$-values use $t(36)$; the bootstrap is the wild cluster restricted bootstrap with Webb weights (9,999 draws). Stars use CR3 $p$: * $p<.10$, ** $p<.05$, *** $p<.01$.}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/fig_event_study.pdf}
+\caption{Event-study coefficients per SD of out-migration, 2020 = 0, with 95\% CR3 confidence intervals}
+\label{fig:es}
+\end{figure}
+
+\subsection{The same pattern within districts}
+
+Table~\ref{tab:es_gap} reports the within-district design. Comparing constituencies in the same district, and so under the same district administration in the same year, male electors fell 0.77 percent more per standard deviation of short-term male absence ($p = .023$; bootstrap $p = .049$). The coefficient for all electors is similar and marginal ($-0.73$, $p = .051$), and the coefficient for women is smaller and imprecise ($-0.69$, $p = .118$). Within districts, the loss is concentrated where it should be if short-term absence is what matters: among men.
+
+Votes, by contrast, did not fall within districts ($-0.07$, $p = .82$). This difference from the between-district result is informative. Men away on short-term work are, for the most part, also away on polling day, so removing their names costs few votes. The between-district votes gap instead tracks long-term out-migration, and it is largest among women.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Within districts: short-term male absence (SECC--Census gap) and the 2020--25 change}
+\label{tab:es_gap}
+\input{tables/tab_es_gap.tex}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize \textit{Notes:} Equation~\eqref{eq:within}: constituency and district-by-election fixed effects; 233 constituencies in 36 district clusters, after dropping Sheohar, the only constituency in its district. Coefficients per SD of the gap (2.94 points). Inference as in Table~\ref{tab:es_cmm}, with $t(35)$.}
+\end{table}
+
+\subsection{When the loss opened (H3)}
+
+Table~\ref{tab:stages} and Figure~\ref{fig:stages} split the 2020--25 change in electors into its three stages.
+
+\textbf{Between districts.} Of the total coefficient of $-1.05$, routine revision before the SIR accounts for $-0.33$, the revision's deletions for $-0.70$, and claims and additions for almost nothing ($-0.03$).
+
+\textbf{Within districts.} Among men, more of the loss accumulated earlier: $-0.45$ during routine revision ($p = .015$) against $-0.30$ at the deletion stage, and $-0.03$ through claims and additions.
+
+\textbf{Reading the two together.} In both comparisons, high-migration constituencies were already losing electors during routine maintenance, the revision's deletions added a further loss of similar or larger size in a few weeks, and the claims window did not reverse it.
+
+\textbf{Precision.} The stage-level estimates are imprecise. The deletion-stage coefficient between districts has a standard error larger than the estimate, and I cannot reject that the loss was spread evenly across stages. What the split establishes is that no stage offset the others. Importantly, the claims-and-objections window did not restore the names that high-migration constituencies had lost.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Stage split of the 2020--25 change in log electors}
+\label{tab:stages}
+\input{tables/tab_stages.tex}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize \textit{Notes:} One row per constituency; each stage regressed on the exposure (per SD) with the 2011 controls (panel B: district fixed effects). Coefficients within a panel add up to the total. Two constituencies with a missing booth count are excluded. CR3 standard errors clustered by district; $t(36)$ in panel A and $t(35)$ in panel B, where Sheohar drops out.}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_stages.pdf}
+\caption{Stage split, with 95\% CR3 confidence intervals}
+\label{fig:stages}
+\end{figure}
+
+Appendix~\ref{app:decomp} reports a complementary check that adds each constituency's deletion rate to the regression; it absorbs about half of the electors gap but almost none of the votes gap.
+
+\subsection{Did the lists single out migrants? (H4)}
+
+Appendix~\ref{app:village} tests H4 in the 58.5 percent of rural booths that can be linked to census villages. Within constituencies, villages with more men away lost no more working-age men as ``absent'' or ``shifted'' than neighbouring villages, and this null is precisely estimated. The constituency-level loss is therefore not explained by the lists removing men from migrant villages; how it arose below the constituency is a question these data cannot settle.
+
+\subsection{Sensitivity}
+
+Table~\ref{tab:sens} reports two checks on the identifying assumptions.
+
+\textbf{Relative magnitudes.} The votes result survives post-period violations of parallel trends up to half the size of the pre-period violation ($\bar M = 0.5$); the electors result survives violations up to a quarter of it. Two features of the estimates explain why the robustness is modest. First, the confidence sets sit close to zero even before any violation is allowed, especially for electors, whose upper bound at $\bar M = 0$ is $-0.09$. Second, with a single pre-period, the pre-period violation is itself imprecisely estimated, and the bounds account for that uncertainty. For votes, the pre-period coefficient is also not small ($0.58$, against $-1.46$ after the revision), though it is insignificant. Neither result survives a post-period violation as large as the pre-period one.
+
+\textbf{Linearity (did\_had).} Neither test rejects linearity of the 2020--25 change in the dose, for electors (Stute $p = .48$; Yatchew $p = .47$) or for votes (Stute $p = .27$; Yatchew $p = .13$), nor of the 2015--20 placebo change. Linearity is a testable implication of the conditions under which the two-way fixed effects slope measures the effect of the dose in a design without untreated units \citep{dechaisemartin2025had}; with 37 districts, the tests have limited power.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Sensitivity: HonestDiD relative magnitudes and linearity tests}
+\label{tab:sens}
+\input{tables/tab_sensitivity.tex}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize \textit{Notes:} HonestDiD: 95\% robust confidence sets for $\beta_{2025}$ (per SD of the CMM) when the post-period violation of parallel trends is at most $\bar M$ times the 2015--20 violation \citep{rambachan2023}; CR3 variance. Yatchew \citep{yatchew1997}, heteroskedasticity-robust, and Stute \citep{stute1997}, Cram\'er--von Mises statistic with 500 wild-bootstrap draws: tests that the expected change is linear in the CMM, on 37 district means.}
+\end{table}

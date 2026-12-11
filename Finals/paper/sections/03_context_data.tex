@@ -1,0 +1,56 @@
+\section{The Revision, the Data, and Measuring Migration}
+\label{sec:context}
+
+\subsection{The Special Intensive Revision in Bihar}
+
+The Election Commission of India ordered the Special Intensive Revision on 24 June 2025. Booth-level officers delivered an enumeration form to every elector on the roll for them to sign and return it with supporting details within about a month. Electors whose forms were not returned were left off the draft roll published on 1 August 2025. The lists of those left off, known as ASD lists, recorded each deletion under one of four reasons: absent, shifted, dead, or duplicate. A period of claims and objections followed, and the final roll was published on 30 September. This was followed by casting of votes for the state assembly election held between 6 and 11 November.
+
+The scale of the revision was remarkably large -- across all booths, 78.96 million electors were on the roll before the revision and 6.56 million of them (8.3 percent) were left off the draft. Women were left off at a higher rate than men: 9.6 percent against 7.1 percent. The final roll contained 74.2 million electors. Each constituency was revised at the same time and under the same rules, so the revision itself did not vary across the state. What varies under the present design is how many of each constituency's electors were away.
+
+Bihar is a leading case for this question for three reasons. First, it sends more of its men away than almost any other Indian state. Net of mortality, 17.5 percent of the state's men aged 10--19 in the 2001 Census were missing from Bihar a decade later. Second, much of this migration is short-term, as is common for labour migration from rural India \citep{imbert2020}: men leave for months and return for agricultural harvest and for festivals, which makes presence at a given address on a given date uncertain. Third, Bihar was the first state revised, so its election is the only one in which the revision's consequences for the vote can yet be compared with a pre-revision baseline across all constituencies.
+
+\subsection{Data}
+
+\textbf{Election returns.} Electors and votes by sex for all 243 assembly constituencies (ACs) come from the Election Commission's statistical reports for 2015, 2020, and 2025. Bihar's constituency boundaries were revised in 2008, and thus only elections post this date are considered. Eight ACs, six of them urban seats in Patna, Darbhanga, Muzaffarpur, and Bhagalpur, have no match in the 2011 census covariates and are excluded (Appendix~\ref{app:samples}). The final analysis sample has 235 ACs across 37 districts.
+
+\textbf{The revision's records.} Each AC is divided into polling booths, where electors are listed on the roll and cast their vote. Bihar's 243 constituencies had about 373 booths each, and each booth served about 870 electors on average. The SIR lists were at this booth level, and I digitised ASD lists for all 90,712 polling booths in the state, amounting to 6,564,075 deletions in total, recording each deletion's reason, sex, age band, and relation. I combine them with the cover pages of the draft roll, which report the number of electors in each booth after the omissions. Their sum gives each booth's roll on the eve of the revision. The counts agree closely with an independent digitisation \citep{diagramchasing2026}: the statewide totals of omissions differ by 38 of 6,564,075, and no constituency's total differs by more than 2 percent.
+
+\textbf{Covariates.} The 2011 urban, Scheduled Caste, and literate population shares of each AC come from the Census via SHRUG \citep{asher2021shrug}; the Muslim share is measured at the district level from the Census religion tables.
+
+\subsection{Measuring out-migration}
+
+India's statistical system does not report male out-migration by constituency. I build two measures from public census sources which capture different kinds of absence and support different comparisons (Table~\ref{tab:measures}).
+
+\textbf{Long-term out-migration: the cohort-missing measure (CMM).} Following the Indian Economic Survey 2016--17 \citep{econsurvey2017}, the CMM is the percentage of men aged 10--19 in a district in the 2001 Census who are missing from the 20--29 age group in 2011, after a common survival adjustment. It measures net, long-term departure. It varies across the 37 districts, from 13.1 to 33.7 percent (SD 4.45 across ACs). 
+
+\textbf{Short-term absence: the SECC--Census gap.} The Indian Socio-Economic and Caste Census (SECC) of 2011 and the population census of the same year counted household members under different rules. SECC enumerators were instructed to list as members those away on short-term or seasonal work who were expected back within six months. The population census counted a person only if present, or returning, by the end of February 2011. The excess of men aged seven and above in SECC over the census, as a percentage of the census count, therefore measures men who were away for weeks or months but still counted as members of their households. The gap is available for every rural village and, aggregated, for every AC (mean 2.4 percent, SD 2.9). It varies within districts, which the CMM cannot.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Two measures of out-migration}
+\label{tab:measures}
+\begin{tabular}{p{3cm}p{5.3cm}p{5.3cm}}
+\toprule
+ & Cohort-missing measure (CMM) & SECC--Census gap \\
+\midrule
+Captures & Long-term, net male out-migration & Short-term, seasonal male absence \\
+Source & Census 2001 and 2011, single-year ages & SECC 2011 against Census 2011 \\
+Varies by & District (37) & Constituency and village \\
+Comparison it allows & Between districts & Within districts and within constituencies \\
+Main weakness & Driven partly by one division (Saran) & Difference of two counts; noisy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two measures agree at the district level (correlation 0.70 across ACs), but they separate within districts, where only the gap varies.
+
+\subsection{Descriptive patterns}
+
+Table~\ref{tab:desc} reports constituency means by election. The roll barely grew between 2020 and 2025, by about 1.4 percent, while votes rose by about 18 percent as turnout jumped by ten points. The revision accounts for this contrast. Specifically, electoral rolls grew by about 7 percent between the 2020 election and the eve of the revision in 2025, fell by 8.7 percent when the draft ASD lists were released, and recovered 3 percent through claims and additions before the final roll was published.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Constituency means by election (235 ACs)}
+\label{tab:desc}
+\input{tables/tab_desc.tex}
+\end{table}

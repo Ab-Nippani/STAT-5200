@@ -1,0 +1,53 @@
+\section{Samples}
+\label{app:samples}
+
+The paper reports several sample sizes; each has one cause.
+\begin{itemize}
+\item \textbf{243} assembly constituencies in Bihar.
+\item \textbf{235} in the main sample: nine lack SHRUG covariates, and one of them (Sheohar, AC 22, the only constituency in its district) is rebuilt from district totals.
+\item \textbf{234} with an SECC--Census gap: Gaya Town is entirely urban and has no rural SECC villages.
+\item \textbf{233} in the within-district panel: Sheohar is a singleton district and drops out under district-by-election fixed effects, which leaves 36 district clusters.
+\item \textbf{233} in the stage split: constituencies 181 and 208 each have a booth whose draft count is missing.
+\item \textbf{231} in the within-district stage split: the two above, plus Gaya Town and Sheohar.
+\end{itemize}
+
+\section{Measuring short-term absence}
+\label{app:secc}
+
+The SECC rural enumerator manual instructs enumerators to list as household members those away on short-term or seasonal migration who are expected to return within six months, and to exclude those who have migrated permanently or been away longer. SECC rosters were pre-filled from the 2010 National Population Register. The population census counts a person at the household only if she is present during enumeration or returns before its close in February 2011. The SECC count therefore includes men away for up to six months whom the census misses. At the district level, the gap correlates strongly with the CMM (0.79 across districts).
+
+\section{Village design and results (H4)}
+\label{app:village}
+
+To test whether the revision's records singled out migrants (H4), I move below the constituency. I link rural booths to Census 2011 villages through the village names printed on the draft roll's cover pages and estimate
+\begin{equation}
+\text{del}_v = b \, G_v + \alpha_{a(v)} + e_v,
+\end{equation}
+where $\text{del}_v$ is the share of village $v$'s pre-revision electors left off for a given reason, $G_v$ is the village gap in SD units, and $\alpha_{a(v)}$ is a constituency fixed effect. Observations are weighted by pre-revision electors, and standard errors are clustered by constituency. Two checks discipline the design. A positive control asks whether villages with more elderly residents (from the SECC) lose more older men, as they should if the link carries real village information. A split-sample instrument uses the gap among Scheduled Caste households to instrument the gap among other households, correcting attenuation from village-level noise in the gap.
+
+Village names are matched to Census names within tehsils. The link covers 58.5 percent of rural booths. The sample keeps villages with at least 100 men and 100 women aged seven and above and at least 100 pre-revision electors on linked booths. Exposures are winsorised at the 1st and 99th percentiles.
+
+If officers had flagged migrants, villages with more men away should have lost more working-age men to the ``absent'' and ``shifted'' categories than neighbouring villages in the same constituency. There is little to suggest they did. Across 15,871 linked villages, one standard deviation more short-term absence predicts a change of $-0.002$ points (SE $0.020$) in the share of men aged 18--45 left off as absent or shifted, against a mean of 2.13 (Table~\ref{tab:village}). The confidence interval rules out effects larger than about 0.04 points, or two percent of the mean. The instrumented estimate is similar ($-0.036$, SE $0.062$).
+
+The null is informative rather than an artefact of a noisy link. The positive control behaves as expected: villages with more elderly residents lost more men aged 46 and over ($0.098$ points per SD, $p < .001$). Within constituencies, the lists did not single out the villages migrants come from. The constituency-level loss is therefore not explained by the lists removing men from migrant villages; how it arose below the constituency is a question these data cannot settle.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Villages within constituencies: deletion shares and the village gap}
+\label{tab:village}
+\input{tables/tab_village.tex}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize \textit{Notes:} Constituency fixed effects; weights are pre-revision electors; standard errors clustered by constituency. Coefficients per SD of the exposure. IV: the non-SC gap instrumented by the SC gap of the same village (villages with at least 50 people in each half). Positive control: SECC share of residents aged 61 and over.}
+\end{table}
+
+\section{Decomposition by deletion rate}
+\label{app:decomp}
+
+Adding each constituency's revision deletion rate to the cross-sectional regression reduces the CMM coefficient on electors from $-1.05$ to $-0.55$ and on votes from $-1.46$ to $-1.38$ (Table~\ref{tab:decomp}). By the omitted-variable formula, the change in the exposure coefficient equals the slope of the outcome on the deletion rate times the slope of the deletion rate on the exposure. Because the deletion rate is itself an outcome of the revision, these shares describe co-movement, not mediation. The slope of the deletion rate on the CMM is positive but imprecise ($0.62$ per SD, $p = .47$).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{The CMM coefficient with and without the revision deletion rate}
+\label{tab:decomp}
+\input{tables/tab_decomp.tex}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize \textit{Notes:} 235 constituencies; 2011 controls; deletion rate = names left off the draft per 100 electors on the 2020 roll. CR3 standard errors, $t(36)$.}
+\end{table}
